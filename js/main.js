@@ -120,7 +120,7 @@ let manualWide = false;
 let shownFocus = -2, cardFocus = -1;
 let T = 0;
 let started = false;
-let transT = 0, lastMode = 'wide';
+let transT = 0, lastMode = 'wide', viewShift = 0;
 let frontier = 9, newest = new THREE.Vector3();
 
 const slider = $('slider');
@@ -199,10 +199,21 @@ function yearAt(v) {
   const x = clamp(v, 0, N - 1), i = Math.min(N - 2, Math.floor(x)), f = x - i;
   return EVENTS[i].year + (EVENTS[i + 1].year - EVENTS[i].year) * f;
 }
+const c0 = $('card');
+let expanded = false;
+function setExpanded(on) {
+  expanded = on;
+  $('card-more').classList.toggle('hidden', !on);
+  $('card-toggle').textContent = on ? 'Show less' : 'Read more';
+  $('card-toggle').setAttribute('aria-expanded', on);
+}
+$('card-toggle').addEventListener('click', () => setExpanded(!expanded));
 function showCard(i) {
   const ev = EVENTS[i];
   $('card-when').textContent = ev.yearLabel; $('card-title').textContent = ev.title;
-  $('card-dist').textContent = ev.dist + ' from Earth'; $('card-story').textContent = ev.story;
+  $('card-dist').textContent = ev.dist + ' from Earth'; $('card-blurb').textContent = ev.blurb;
+  $('card-story').textContent = ev.story; $('card-extra').textContent = ev.more;
+  setExpanded(false); c0.scrollTop = 0;
   const c = $('card'); c.classList.remove('hidden'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
 }
 
@@ -219,7 +230,7 @@ function frame() {
   const moving = Math.abs(sT - s) > 0.03 || T - lastScrub < 0.9;
   if (playing) {
     if (moving) holdTimer = 5.5;
-    else { holdTimer -= dt; if (holdTimer <= 0) { if (sT >= N - 1 - 0.01) stopPlay(); else { sT = Math.floor(sT + 0.001) + 1; holdTimer = 5.5; } } }
+    else if (!expanded) { holdTimer -= dt; if (holdTimer <= 0) { if (sT >= N - 1 - 0.01) stopPlay(); else { sT = Math.floor(sT + 0.001) + 1; holdTimer = 5.5; } } }
   }
   s += (sT - s) * (1 - Math.exp(-dt * (T - lastScrub < 0.9 ? 6 : 2.6)));
   if (Math.abs(sT - s) < 0.002) s = sT;
@@ -287,6 +298,9 @@ function frame() {
   if (wantCard) { if (cardFocus !== focus) { showCard(focus); cardFocus = focus; } }
   else if (cardFocus !== -1) { $('card').classList.add('hidden'); cardFocus = -1; }
   shownFocus = focus;
+  // slide the picture to the right of the card so the object is not hidden behind it
+  viewShift += (((wantCard && innerWidth > 760) ? 0.13 : 0) - viewShift) * (1 - Math.exp(-dt * 4));
+  if (viewShift > 0.002) camera.setViewOffset(innerWidth, innerHeight, -viewShift * innerWidth, 0, innerWidth, innerHeight); else camera.clearViewOffset();
 
   // text readouts
   $('year').innerHTML = s < -0.01 ? '&nbsp;' : yearText(yearAt(s));
