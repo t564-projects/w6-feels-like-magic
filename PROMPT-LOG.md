@@ -31,6 +31,22 @@ Checked `w3` and `w4` for credentials first (none). Noted that `w4` publishes th
 
 Answers to the four design questions: the core experience is "fly through time and the time-lapse of the sky, maybe both or something in between"; interaction is dragging plus a scrolling timeline; content is everything (solar system milestones, stars and galaxies, extreme objects, exoplanets and JWST); style is realistic and glowing.
 
-Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 225,791 output, 227,456 new input, 5,946,302 cached input, over 59 model calls (read just before this log was written).
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 229,537 output, 230,834 new input, 6,348,316 cached input, over 62 model calls.
 
 Built **Cosmic Time Machine** with no build step. It is a three.js scene (version 160, copied into `vendor/three/`) with bloom, where scrolling or dragging the timeline reveals 28 discoveries from Hipparchus to JWST. The sky fills with stars, a glowing thread links the discoveries, and when you stop the camera flies in to the latest one and a card tells its story. Each discovery has its own 3D model made in code: planets and moons, a spiral galaxy, black holes with lensed light, a pulsar, a supernova, gravitational-wave ripples, the Webb deep field with lensing arcs, and more. Distance from Earth is the third axis on a log scale. Also: a play button for an automatic tour, generated ambient sound and bells, labels you can tap, and a phone layout. Tested in headless Chrome by jumping to many of the discoveries, scrolling, dragging, closing the card and playing the tour, and checked on a phone-sized screen. Fixed along the way: washed-out lighting, a misplaced flag on the Moon, and stray labels. Not heard: the sound could not be tested in headless Chrome. Commit `7232969` (the log is in the next commit).
+
+## 4. Run it locally
+
+> run here for me locally please
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 243 output, 203 new input, 273,689 cached input, over 2 model calls.
+
+Started `python3 -m http.server 8000` in the project folder and opened http://localhost:8000 in the browser. No commit.
+
+## 5. Shorter text on the card, with a Read more
+
+> just a small adjusment: the written on the left side is too small and too much text for the passing through, maybe lets have a bigger text title and super short description that matches the fast tracking that is rolling and a "Read more" with more info (like more then we have there now) in case the user wants to see more
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 36,453 output, 399,553 new input, 1,793,018 cached input, over 15 model calls (read just before this log was written).
+
+Changed the info card: the title is now 36px, with the year and distance, then a one-line summary for each of the 28 discoveries (new `blurb` field in `js/data.js`). A "Read more" button opens the old story plus a new extra paragraph (`more`) with extra facts, such as the Nobel winners, the Voyager and Webb numbers, and how the pictures were made. It closes again on the next discovery, and the autoplay tour waits while it is open. On wide screens the 3D view now slides to the right of the card so the object is not hidden behind it. Tested on desktop and a phone-sized screen in headless Chrome. The first version of the black hole entry repeated its own title and text, so I reworded it. Commit `58e5e0e`.
