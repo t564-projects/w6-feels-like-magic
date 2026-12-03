@@ -50,3 +50,11 @@ Started `python3 -m http.server 8000` in the project folder and opened http://lo
 Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: 36,453 output, 399,553 new input, 1,793,018 cached input, over 15 model calls (read just before this log was written).
 
 Changed the info card: the title is now 36px, with the year and distance, then a one-line summary for each of the 28 discoveries (new `blurb` field in `js/data.js`). A "Read more" button opens the old story plus a new extra paragraph (`more`) with extra facts, such as the Nobel winners, the Voyager and Webb numbers, and how the pictures were made. It closes again on the next discovery, and the autoplay tour waits while it is open. On wide screens the 3D view now slides to the right of the card so the object is not hidden behind it. Tested on desktop and a phone-sized screen in headless Chrome. The first version of the black hole entry repeated its own title and text, so I reworded it. Commit `58e5e0e`.
+
+## 6. Deploy to GitHub Pages
+
+> can y ou deploy this to github pages?
+
+Model: Sonnet 5.5 (`claude-sonnet-5-5`). Tokens: about 1,000 output, 70,000 new input, 600,000 cached input, over 6 model calls (estimate: read from the transcript before the final commit was possible).
+
+Copied how `w5` does it: Pages from the `main` branch, root folder. Turned it on, waited for the build, then loaded the live page in headless Chrome, entered, jumped to a discovery and checked there were no errors. Live at https://t564-projects.github.io/w6-feels-like-magic/ and linked from the README.

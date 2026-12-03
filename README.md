@@ -4,6 +4,8 @@
 
 This project is part of the EDU T564A class, Week 6: build something that feels like magic.
 
+**Try it:** https://t564-projects.github.io/w6-feels-like-magic/
+
 ## How it works
 
 - **Time-lapse and fly-through in one.** Drag the slider (or scroll, or press the arrow keys) to move through time. While you move, you see the whole sky fill in, with a glowing thread joining the discoveries in the order they happened. When you stop, the camera flies in to the latest discovery and a card tells its story.
@@ -24,7 +26,7 @@ This project is part of the EDU T564A class, Week 6: build something that feels 
 
 ## Run it
 
-It uses ES modules, so open it through a small web server rather than double-clicking the file:
+Open the link above, or run it locally. It uses ES modules, so open it through a small web server rather than double-clicking the file:
 
 ```
 python3 -m http.server 8000
